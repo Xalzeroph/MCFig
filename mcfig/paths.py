@@ -1,5 +1,6 @@
 from pathlib import Path
-import os, json, shutil
+import os, json, shutil, zipfile
+from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[1]
 CONFIG_PATH=ROOT/'workspace.json'
 CONFIG=json.loads(CONFIG_PATH.read_text(encoding='utf-8-sig')) if CONFIG_PATH.exists() else {}
@@ -18,6 +19,30 @@ def executable(name):
     return name+'.exe' if os.name=='nt' else name
 
 GAME_ROOT=discover_game()
+@lru_cache(maxsize=None)
+def client_version(jar):
+    with zipfile.ZipFile(jar) as z:
+        info=json.loads(z.read('version.json'))
+        return info.get('id',info.get('name'))
+
+def game_jars(root):
+    versions={}
+    def priority(path,version):
+        return (path.stem!=version,not path.stem.startswith(version+'-'),str(path))
+    for jar in sorted(set(root.glob('*/*.jar'))|set((root/'versions').glob('*/*.jar'))):
+        try:
+            with zipfile.ZipFile(jar) as z:
+                if not any(n.startswith('assets/minecraft/blockstates/') for n in z.namelist()):continue
+            version=client_version(jar)
+            if version not in versions or priority(jar,version)<priority(versions[version],version):
+                versions[version]=jar
+        except (KeyError,OSError,zipfile.BadZipFile,ValueError):continue
+    return versions
+
+def pack_client_version(game,pack):
+    name=json.loads((pack/'packInfo.json').read_text(encoding='utf8'))['version'].removeprefix('MC/')
+    return client_version(next(p for p in (game/'versions'/name/(name+'.jar'),game/name/(name+'.jar')) if p.is_file()))
+
 DEPENDENCIES=ROOT/'dependencies'
 EXTERNAL=DEPENDENCIES/'External'
 def discover_blender():
@@ -32,7 +57,7 @@ BLENDER=discover_blender()
 def discover_java():
     path=configured('java')
     if path is not None:return path
-    candidates=[GAME_ROOT/'JAVA21'/'bin'/executable('java')]
+    candidates=[GAME_ROOT/'JAVA21'/'bin'/executable('java'),*sorted((DEPENDENCIES/'jdk').glob('*/bin/'+executable('java')),reverse=True)]
     if os.environ.get('JAVA_HOME'):candidates.insert(0,Path(os.environ['JAVA_HOME'])/'bin'/executable('java'))
     found=shutil.which('java')
     if found:candidates.append(Path(found))

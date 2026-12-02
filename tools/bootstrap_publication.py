@@ -1,13 +1,17 @@
 """Install project-local publication dependencies through the official CLI."""
 from pathlib import Path
 from mcfig.paths import EXTERNAL,BLENDER,NODE,TECTONIC,executable
-import sys,subprocess,json,urllib.request,zipfile,tarfile,shutil,os
+import sys,subprocess,json,zipfile,tarfile,shutil,os
+from mcfig.setup import release
 from importlib import metadata
 import bpy
 root=EXTERNAL/'publication_runtime';root.mkdir(parents=True,exist_ok=True)
 # Blender's embedded CPython, not the Windows system Python.
 python=next(p for p in (Path(bpy.app.binary_path).parent/f'{bpy.app.version[0]}.{bpy.app.version[1]}'/'python'/'bin').glob('python*') if p.is_file() and p.name in ('python.exe',f'python{sys.version_info.major}.{sys.version_info.minor}'))
-def run(args):subprocess.run(list(map(str,args)),check=True)
+env=os.environ|{"PATH":str(NODE.parent)+os.pathsep+os.environ.get("PATH","")}
+def run(args):subprocess.run(list(map(str,args)),check=True,env=env)
+if subprocess.run([str(python),"-m","pip","--version"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+    run([python,"-m","ensurepip"])
 requirements={'uharfbuzz':'0.57.0','pypdf':'7.2.0','kiwisolver':'1.5.1'}
 installed={d.metadata['Name'].lower():d.version for d in metadata.distributions(path=[str(root/'python')])}
 needed=[f'{name}=={version}' for name,version in requirements.items() if installed.get(name)!=version]
@@ -26,19 +30,18 @@ print('LIBAVOID_VERSION',json.loads(avoid.read_text())['version'],flush=True)
 if not TECTONIC.exists():
     version='0.16.9'
     name=f'tectonic-{version}-x86_64-pc-windows-msvc.zip' if os.name=='nt' else f'tectonic-{version}-x86_64-unknown-linux-gnu.tar.gz'
-    release={'tag_name':'tectonic@'+version}
-    asset={'name':name,'browser_download_url':f'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40{version}/{name}'}
-    archive=root/name
-    with urllib.request.urlopen(asset['browser_download_url'],timeout=60) as r,archive.open('wb') as f:shutil.copyfileobj(r,f)
+    tag='tectonic@'+version
+    checksum='131a24604785a9600989a3d91225f597df52ac06f00aeffe86fd529f99ee5cdd' if os.name=='nt' else 'f3c825128095dc3399ea11c08c18035b33050a216930c295c79e8eb11bd21de4'
+    archive=release('tectonic-typesetting/tectonic',tag,name,root/name,sha256=checksum)
     if archive.suffix=='.zip':
         with zipfile.ZipFile(archive) as z:
             member=next(n for n in z.namelist() if Path(n).name==executable('tectonic'))
-            TECTONIC.write_bytes(z.read(member))
+            with z.open(member) as src,TECTONIC.open('wb') as dst:shutil.copyfileobj(src,dst)
     else:
         with tarfile.open(archive) as z:
             member=next(n for n in z.getmembers() if Path(n.name).name==executable('tectonic'))
-            TECTONIC.write_bytes(z.extractfile(member).read())
-    (root/'tectonic-release.json').write_text(json.dumps({'tag':release['tag_name'],'asset':asset['browser_download_url']},indent=2))
+            with z.extractfile(member) as src,TECTONIC.open('wb') as dst:shutil.copyfileobj(src,dst)
+    (root/'tectonic-release.json').write_text(json.dumps({'tag':tag,'asset':name},indent=2))
     archive.unlink()
 TECTONIC.chmod(0o755)
 run([TECTONIC,'--version'])

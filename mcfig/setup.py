@@ -1,11 +1,17 @@
 """Project-local deployment, using the production resource and CLI owners."""
 from pathlib import Path
 import hashlib,json,os,platform,shutil,subprocess,sys,tarfile,tempfile,urllib.request,zipfile
-from .paths import ROOT,CONFIG_PATH,CONFIG,DEPENDENCIES,EXTERNAL,NATIVE_ASSETS,LIGHTING
+from concurrent.futures import ThreadPoolExecutor
+from urllib.error import HTTPError, URLError
+from .paths import ROOT,CONFIG_PATH,CONFIG,DEPENDENCIES,EXTERNAL,NATIVE_ASSETS,LIGHTING,game_jars,pack_client_version
 
 BLENDER_VERSION='4.5.15'
 MIEX_TAG='v2.0.0.experimental-34'
+MIEX_SHA256='e4951d44116fd2d90c14f52643b7cd66ddd7f64ac108b8a16705b379672de707'
 MCPREP_TAG='3.6.3'
+MCPREP_SHA256='8141c5ac003d14d90170a86f0313fb5938dbe171ac5085a65ebe638ec914030e'
+# Upstream VNR predates GitHub release digests; pin the downloaded release bytes.
+VNR_SHA256='c4accdca72b5a931b033604474ede81af621dbbee4d10dcc3b76a930d8ec4843'
 GAME_MODEL_VERSION='1.20.1'
 GAME_GUI_VERSION='1.21.5'
 
@@ -17,7 +23,14 @@ def download(url,target,*,sha256=None):
     if target.is_file() and (not sha256 or digest(target)==sha256):return target
     partial=target.with_suffix(target.suffix+'.part')
     print('DOWNLOAD',url,flush=True)
-    with request(url) as src,partial.open('wb') as dst:shutil.copyfileobj(src,dst,1024*1024)
+    for attempt in range(3):
+        try:
+            with request(url) as src,partial.open('wb') as dst:shutil.copyfileobj(src,dst,1024*1024)
+            break
+        except (OSError,URLError) as error:
+            if isinstance(error,HTTPError) and error.code not in (408,429,500,502,503,504):raise
+            if attempt==2:raise
+            print('RETRY_DOWNLOAD',url,str(error),flush=True)
     if sha256 and digest(partial)!=sha256:
         partial.unlink();raise RuntimeError('Download checksum mismatch: '+url)
     partial.replace(target)
@@ -37,12 +50,10 @@ def extract(archive,target):
     else:
         with tarfile.open(archive) as z:z.extractall(target,filter='data')
 
-def release(repo,tag,filename,target):
-    with request('https://api.github.com/repos/'+repo+'/releases/tags/'+tag) as f:info=json.load(f)
-    asset=next((a for a in info['assets'] if a['name']==filename),None)
-    if asset is None:raise RuntimeError('Upstream release asset not found: '+repo+'/'+filename)
-    checksum=(asset.get('digest') or '').removeprefix('sha256:') or None
-    return download(asset['browser_download_url'],target,sha256=checksum)
+def release(repo,tag,filename,target,*,sha256):
+    # Immutable versioned release URL; no GitHub REST quota is needed during installation.
+    from urllib.parse import quote
+    return download('https://github.com/'+repo+'/releases/download/'+quote(tag,safe='')+'/'+quote(filename),target,sha256=sha256)
 
 def run(args,**kw):
     subprocess.run([str(x) for x in args],check=True,**kw)
@@ -72,9 +83,11 @@ def install_node():
     arch='win-x64' if system=='Windows' else 'linux-x64'
     folder=f'node-v{version}-{arch}';name=folder+('.zip' if system=='Windows' else '.tar.xz')
     root=DEPENDENCIES/'node';base=f'https://nodejs.org/dist/v{version}/'
+    binary=root/folder/('node.exe' if system=='Windows' else 'bin/node')
+    if binary.is_file():return binary
     with request(base+'SHASUMS256.txt') as f:expected=next(x.split()[0] for x in f.read().decode().splitlines() if x.split()[-1]==name)
     extract(download(base+name,DEPENDENCIES/'downloads'/name,sha256=expected),root)
-    return root/folder/('node.exe' if system=='Windows' else 'bin/node')
+    return binary
 
 def install_java():
     system=platform.system();machine=platform.machine().lower()
@@ -82,8 +95,12 @@ def install_java():
         raise RuntimeError('Install JDK 21 for your platform first')
     os_name='windows' if system=='Windows' else 'linux'
     url=f'https://api.adoptium.net/v3/assets/latest/21/hotspot?architecture=x64&image_type=jdk&os={os_name}&vendor=eclipse'
+    root=DEPENDENCIES/'jdk'
+    binary='java.exe' if system=='Windows' else 'java'
+    for java in sorted(root.glob('*/bin/'+binary),reverse=True):
+        if java.with_name('javac.exe' if system=='Windows' else 'javac').is_file():return java
     with request(url) as f:package=json.load(f)[0]['binary']['package']
-    root=DEPENDENCIES/'jdk';extract(download(package['link'],DEPENDENCIES/'downloads'/package['name'],sha256=package['checksum']),root)
+    extract(download(package['link'],DEPENDENCIES/'downloads'/package['name'],sha256=package['checksum']),root)
     binary='java.exe' if system=='Windows' else 'java'
     return next(p for p in sorted(root.glob('*/bin/'+binary),reverse=True) if p.with_name('javac.exe' if system=='Windows' else 'javac').is_file())
 
@@ -110,27 +127,18 @@ def install_assets(reuse):
         if not path.exists():
             if reuse:raise RuntimeError('Missing dependency: '+str(path))
             action()
-    need(EXTERNAL/'MiEx.jar',lambda:release('BramStoutProductions/MiEx',MIEX_TAG,'MiEx.jar',EXTERNAL/'MiEx.jar'))
     mcprep=EXTERNAL/'MCprep'/'MCprep_addon'/'MCprep_resources'
     def install_mcprep():
         name=f'MCprep_addon_{MCPREP_TAG}.zip'
-        archive=release('Moo-Ack-Productions/MCprep',MCPREP_TAG,name,DEPENDENCIES/'downloads'/name)
+        archive=release('Moo-Ack-Productions/MCprep',MCPREP_TAG,name,DEPENDENCIES/'downloads'/name,sha256=MCPREP_SHA256)
         extract(archive,EXTERNAL/'MCprep')
-    need(mcprep,install_mcprep)
     pack=EXTERNAL/'Vanilla-Normals-Renewed-1.20.zip'
-    need(pack,lambda:release('Poudingue/Vanilla-Normals-Renewed','1.20',pack.name,pack))
+    jobs=[(EXTERNAL/'MiEx.jar',lambda:release('BramStoutProductions/MiEx',MIEX_TAG,'MiEx.jar',EXTERNAL/'MiEx.jar',sha256=MIEX_SHA256)),
+          (mcprep,install_mcprep),
+          (pack,lambda:release('Poudingue/Vanilla-Normals-Renewed','1.20','VNR-1.20.0.zip',pack,sha256=VNR_SHA256))]
+    with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+        for job in [pool.submit(need,path,action) for path,action in jobs]:job.result()
     if not mcprep.is_dir():raise RuntimeError('Unexpected MCprep archive layout')
-
-def game_jars(root):
-    versions={}
-    for jar in sorted(set(root.glob('*/*.jar'))|set((root/'versions').glob('*/*.jar'))):
-        try:
-            with zipfile.ZipFile(jar) as z:
-                version=json.loads(z.read('version.json'))
-                if any(n.startswith('assets/minecraft/blockstates/') for n in z.namelist()):
-                    versions[version.get('id',version.get('name'))]=jar
-        except (KeyError,OSError,zipfile.BadZipFile,ValueError):continue
-    return versions
 
 def miex_commands(java,game,commands):
     EXTERNAL.mkdir(parents=True,exist_ok=True)
@@ -178,11 +186,18 @@ def setup_workspace(args):
     CONFIG_PATH.write_text(json.dumps(config,indent=2)+'\n',encoding='utf8')
     EXTERNAL.mkdir(parents=True,exist_ok=True)
     install_assets(args.reuse_only)
-    if not (EXTERNAL/'resources'/'base_resource_pack'/'packInfo.json').is_file():
+    base_pack=EXTERNAL/'resources'/'base_resource_pack'
+    if not (base_pack/'packInfo.json').is_file() or pack_client_version(game,base_pack)!=GAME_MODEL_VERSION:
         if args.reuse_only:raise RuntimeError('MiEx base resource pack is missing')
         response=miex_commands(java,game,[{'command':'getMinecraftVersions'}])
         available=next(r['versions'] for r in response if 'versions' in r)
-        candidates=[r for r in available if r['name'].startswith('MC/'+GAME_MODEL_VERSION) and r['name'][len('MC/'+GAME_MODEL_VERSION):len('MC/'+GAME_MODEL_VERSION)+1] in ('','-')]
+        from urllib.parse import unquote,urlparse
+        selected_jar=versions[GAME_MODEL_VERSION]
+        def matches(r):
+            candidate=unquote(urlparse(r.get('path','')).path)
+            if os.name=='nt':candidate=candidate.lstrip('/')
+            return Path(candidate).resolve()==selected_jar.resolve()
+        candidates=[r for r in available if matches(r)]
         if not candidates:raise RuntimeError('MiEx cannot discover Minecraft '+GAME_MODEL_VERSION)
         selected=next((r for r in candidates if r['name']=='MC/'+GAME_MODEL_VERSION),candidates[0])
         miex_commands(java,game,[{'command':'updateBaseResourcePack','version':selected['name']}])

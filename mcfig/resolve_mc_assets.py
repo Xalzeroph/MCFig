@@ -1,11 +1,11 @@
 from mcfig.paths import EXTERNAL, NATIVE_ASSETS
-from mcfig.paths import ROOT, GAME_ROOT, GAME_WORLD, JAVA
+from mcfig.paths import ROOT, GAME_ROOT, GAME_WORLD, JAVA, pack_client_version
 from pathlib import Path
 import sqlite3,json,subprocess,os,zipfile,itertools,collections
 r=ROOT;out=NATIVE_ASSETS;ext=EXTERNAL
 import hashlib,zlib
 def active_version():
-    return json.loads((ext/'resources'/'base_resource_pack'/'packInfo.json').read_text())['version'].split('/')[1].split('-Fabric')[0].strip()
+    return pack_client_version(GAME_ROOT,ext/'resources'/'base_resource_pack')
 def request_key(req,version):
     return json.dumps(dict(req,version=version),sort_keys=True,separators=(',',':'))
 def get_cached(req,version=None):

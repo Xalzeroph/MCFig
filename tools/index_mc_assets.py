@@ -22,7 +22,7 @@ for path in sorted(set(mc.glob('*/*.jar'))|set((mc/'versions').glob('*/*.jar')))
    ns=z.namelist()
    if 'version.json' not in ns or not any(n.startswith('assets/minecraft/') for n in ns):continue
    v=json.loads(z.read('version.json'));version=v.get('id',v.get('name',path.stem))
-   sha=hashlib.sha256(path.read_bytes()).hexdigest()
+   with path.open('rb') as f:sha=hashlib.file_digest(f,'sha256').hexdigest()
    if sha in seen:continue
    seen.add(sha);add(path,version,sha,'client_jar',((i.filename,i.file_size) for i in z.infolist() if not i.is_dir()))
  except (OSError,zipfile.BadZipFile,ValueError):continue
@@ -41,7 +41,7 @@ db.executemany('INSERT INTO resource VALUES(?,?,?,?,?,?)',rows)
 rig=EXTERNAL/'MCprep'/'MCprep_addon'/'MCprep_resources'
 sid=db.execute('INSERT INTO source(version,path,sha256,kind) VALUES(?,?,?,?)',('3.6.3',str(rig),'mcprep-3.6.3','mcprep')).lastrowid
 db.executemany('INSERT INTO resource VALUES(?,?,?,?,?,?)',((sid,'mcprep','mcprep/'+p.relative_to(rig).parts[0],p.relative_to(rig).as_posix(),p.relative_to(rig).as_posix(),p.stat().st_size) for p in rig.rglob('*') if p.is_file()))
-db.executescript('CREATE TABLE IF NOT EXISTS asset_payload(digest BLOB PRIMARY KEY,data BLOB NOT NULL); CREATE TABLE IF NOT EXISTS resolved(key TEXT PRIMARY KEY,kind TEXT NOT NULL,status TEXT NOT NULL,digest BLOB NOT NULL REFERENCES asset_payload(digest));')
+db.executescript('CREATE TABLE IF NOT EXISTS asset_payload(digest BLOB PRIMARY KEY,data BLOB NOT NULL) WITHOUT ROWID; CREATE TABLE IF NOT EXISTS resolved(key TEXT PRIMARY KEY,kind TEXT NOT NULL,status TEXT NOT NULL,digest BLOB NOT NULL REFERENCES asset_payload(digest)) WITHOUT ROWID;')
 db.commit()
 report={'sources':[dict(zip(('version','kind','count'),x)) for x in db.execute('SELECT version,source.kind,count(*) FROM source JOIN resource ON source.id=resource.source GROUP BY source.id')],'categories':dict(db.execute('SELECT resource.kind,count(*) FROM resource GROUP BY resource.kind')),'total':db.execute('SELECT count(*) FROM resource').fetchone()[0]}
 (out/'asset_catalog_summary.json').write_text(json.dumps(report,indent=2),encoding='utf8')

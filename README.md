@@ -21,7 +21,7 @@ For non-standard launchers or multiple saves, provide the local paths explicitly
 python bootstrap.py --game-root PATH_TO_MINECRAFT --world PATH_TO_WORLD
 ```
 
-Setup downloads missing Blender, JDK, Node.js, MiEx, MCprep, PBR resource-pack and publication dependencies from upstream. It compiles the existing Java asset adapter, indexes the locally installed game, generates reusable vector icons and persists machine-local configuration. The setup does not redistribute the game, game textures or third-party binaries. Use `--reuse-only` to avoid upstream downloads; `--blender`, `--java` and `--font-dir` select already installed resources. Exact venue fonts must be present where a publication profile requires them; no silent font substitution is made.
+Setup downloads missing Blender, JDK, Node.js, MiEx, MCprep, PBR resource-pack and publication dependencies from upstream. Independent asset downloads run concurrently. Minecraft client versions are identified by the installed JAR metadata, not launcher folder labels. Existing runtime executables and resource caches are reused. It compiles the existing Java asset adapter, indexes the locally installed game, generates reusable vector icons and persists machine-local configuration. The setup does not redistribute the game, game textures or third-party binaries. Use `--reuse-only` after initial setup to avoid upstream downloads; `--blender`, `--java` and `--font-dir` select already installed resources. Exact venue fonts must be present where a publication profile requires them; no silent font substitution is made.
 
 ## Author a figure
 
