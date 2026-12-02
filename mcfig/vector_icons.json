@@ -1,0 +1,85 @@
+{
+  "version": "1.20.1",
+  "icons": [
+    {
+      "texture": "block/iron_block",
+      "model": "iron_block"
+    },
+    {
+      "texture": "block/cherry_log",
+      "model": "cherry_log"
+    },
+    {
+      "texture": "block/cherry_planks",
+      "model": "cherry_planks"
+    },
+    {
+      "texture": "block/crafting_table_front",
+      "model": "crafting_table"
+    },
+    {
+      "texture": "block/furnace_front",
+      "model": "furnace"
+    },
+    {
+      "texture": "block/cobblestone",
+      "model": "cobblestone"
+    },
+    {
+      "texture": "block/oak_log",
+      "model": "oak_log"
+    },
+    {
+      "texture": "block/oak_planks",
+      "model": "oak_planks"
+    },
+    {
+      "texture": "block/iron_ore",
+      "model": "iron_ore"
+    },
+    {
+      "texture": "block/stone",
+      "model": "stone"
+    },
+    {
+      "texture": "block/sand",
+      "model": "sand"
+    },
+    {
+      "texture": "block/cobbled_deepslate",
+      "model": "cobbled_deepslate"
+    },
+    {
+      "texture": "block/jungle_planks",
+      "model": "jungle_planks"
+    },
+    {
+      "texture": "block/red_sand",
+      "model": "red_sand"
+    },
+    {
+      "texture": "block/coal_ore",
+      "model": "coal_ore"
+    },
+    {
+      "texture": "block/spruce_planks",
+      "model": "spruce_planks"
+    },
+    {
+      "texture": "block/stone_bricks",
+      "model": "stone_bricks"
+    },
+    {
+      "texture": "block/emerald_ore",
+      "model": "emerald_ore"
+    },
+    {
+      "texture": "block/sandstone",
+      "model": "sandstone"
+    },
+    {
+      "texture": "block/chest",
+      "model": "chest"
+    }
+  ]
+}

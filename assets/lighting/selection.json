@@ -1,0 +1,476 @@
+{
+  "selected": "candidate_03",
+  "sources": [
+    "ComplementaryReimagined_r5.5.1.zip",
+    "ComplementaryUnbound_r5.5.1 + Colorwheel_0.2.4.zip",
+    "ComplementaryUnbound_r5.5.1.zip",
+    "生存推荐写实云ComplementaryUnbound_r5.8.1.zip",
+    "生存推荐方块云ComplementaryReimagined_r5.8.1.zip"
+  ],
+  "measure": {
+    "luminance_quantiles": [
+      0.22995687365569173,
+      0.3611866770923138,
+      0.46659061787724493,
+      0.7724628139615058,
+      0.876712223815918
+    ],
+    "highlight_clip": 0.02758209971073677,
+    "dark_fraction": 0.002765016164709886,
+    "score": 0.043756497998201714
+  },
+  "recipe": {
+    "pack_name": "Unified Minecraft Paper Lighting",
+    "adapter_name": "Universal semantic (3 systems)",
+    "world_color": [
+      0.055,
+      0.085,
+      0.14
+    ],
+    "world_strength": 0.35,
+    "sky_model": "NISHITA",
+    "atmosphere_enabled": true,
+    "sky_strength": 0.35,
+    "sky_air_density": 1.0,
+    "sky_dust_density": 0.28,
+    "sky_ozone_density": 0.85,
+    "sun_disc_intensity": 1.0,
+    "sun_disc_angle_degrees": 0.545,
+    "sun_color": [
+      1.0,
+      0.82,
+      0.62
+    ],
+    "sun_energy": 3.0,
+    "sun_angle_degrees": 2.5,
+    "sun_rotation_degrees": [
+      28.0,
+      0.0,
+      -35.0
+    ],
+    "fog_color": [
+      0.13,
+      0.13,
+      0.15
+    ],
+    "fog_density": 0.008,
+    "fog_anisotropy": 0.42,
+    "fog_height": 90.0,
+    "fog_noise": 0.12,
+    "exposure": 0.0,
+    "contrast_look": "AgX - Medium High Contrast",
+    "saturation": 1.0,
+    "contrast": 1.0,
+    "sharpening": 0.0,
+    "grade_tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "grade_tint_strength": 0.0,
+    "white_balance_kelvin": 6500.0,
+    "vignette_enabled": false,
+    "vignette_strength": 0.32,
+    "bloom_enabled": true,
+    "bloom_threshold": 0.32,
+    "bloom_strength": 0.066,
+    "shadow_resolution": 4096,
+    "clouds_enabled": true,
+    "cloud_coverage": 0.55,
+    "cloud_density": 0.45,
+    "cloud_altitude": 250.0,
+    "cloud_speed": 1.0,
+    "cloud_scale": 3.0,
+    "cloud_detail": 5.0,
+    "volumetric_clouds": true,
+    "cloud_shadows_enabled": false,
+    "cloud_shadow_strength": 1.0,
+    "cloud_layers": [
+      {
+        "name": "Volumetric Clouds",
+        "altitude": 250.0,
+        "thickness": 115.0,
+        "coverage": 0.55,
+        "density": 0.45,
+        "scale": 3.0,
+        "detail": 5.0,
+        "erosion": 0.35,
+        "wind_speed": 1.0,
+        "wind_angle_degrees": 0.0,
+        "color": [
+          0.82,
+          0.86,
+          0.92
+        ],
+        "anisotropy": 0.35
+      }
+    ],
+    "material_tuning": true,
+    "water_enabled": false,
+    "water_roughness": 0.08,
+    "water_ior": 1.333,
+    "water_tint": [
+      0.04,
+      0.22,
+      0.32
+    ],
+    "emissive_strength": 2.6,
+    "ambient_occlusion": 1.0,
+    "mappings": [
+      {
+        "target": "fog_color",
+        "source": "caveFogColorRaw",
+        "raw_value": [
+          0.13,
+          0.13,
+          0.15
+        ],
+        "applied_value": [
+          0.13,
+          0.13,
+          0.15
+        ],
+        "confidence": "medium"
+      },
+      {
+        "target": "shadow_resolution",
+        "source": "shadowMapResolution",
+        "raw_value": 4096,
+        "applied_value": 4096,
+        "confidence": "high"
+      },
+      {
+        "target": "bloom_strength",
+        "source": "BLOOM_STRENGTH",
+        "raw_value": 0.12,
+        "applied_value": 0.018,
+        "confidence": "high"
+      },
+      {
+        "target": "bloom_enabled",
+        "source": "BLOOM",
+        "raw_value": true,
+        "applied_value": true,
+        "confidence": "high"
+      },
+      {
+        "target": "fog_density",
+        "source": "ATMOSPHERIC_FOG",
+        "raw_value": true,
+        "applied_value": 0.008,
+        "confidence": "high"
+      },
+      {
+        "target": "sky_air_density",
+        "source": "semantic Rayleigh coefficients",
+        "raw_value": 0.0,
+        "applied_value": 1.0,
+        "confidence": "semantic"
+      },
+      {
+        "target": "sky_dust_density",
+        "source": "semantic Mie/haze",
+        "raw_value": 0.0,
+        "applied_value": 0.28,
+        "confidence": "semantic"
+      },
+      {
+        "target": "volumetric_clouds",
+        "source": "semantic cloud layer families",
+        "raw_value": [
+          "Volumetric Clouds"
+        ],
+        "applied_value": true,
+        "confidence": "semantic"
+      },
+      {
+        "target": "ambient_occlusion",
+        "source": "semantic ambient occlusion",
+        "raw_value": 1.0,
+        "applied_value": 1.0,
+        "confidence": "semantic"
+      },
+      {
+        "target": "cloud_shadows_enabled",
+        "source": "semantic cloud shadows",
+        "raw_value": 1.0,
+        "applied_value": false,
+        "confidence": "semantic"
+      }
+    ],
+    "unmapped_effects": [
+      "voxel/path-traced lighting",
+      "temporal anti-aliasing",
+      "water simulation"
+    ]
+  },
+  "candidates": [
+    {
+      "name": "candidate_00",
+      "sources": [
+        "Bliss-Shader-main + Colorwheel_0.2.4.zip",
+        "Bliss-Shader-main.zip",
+        "Bliss-Shader-Unstable.zip",
+        "电影风格Bliss-Shader-Unstable(1).zip"
+      ],
+      "luminance_quantiles": [
+        0.18249098758399487,
+        0.31579530509710313,
+        0.46630826602876185,
+        0.802734184706211,
+        0.8988290852427482
+      ],
+      "highlight_clip": 0.03143610685724009,
+      "dark_fraction": 0.009903011740684023,
+      "score": 0.05503085256916224
+    },
+    {
+      "name": "candidate_01",
+      "sources": [
+        "BSL_v10.1.3 + Clrwl_1.0.5.zip",
+        "BSL_v10.1p1.zip"
+      ],
+      "luminance_quantiles": [
+        0.0,
+        0.0,
+        0.006443137635942548,
+        0.012315295179001986,
+        0.05989333694502712
+      ],
+      "highlight_clip": 0.0,
+      "dark_fraction": 1.0,
+      "score": 1.6336635254190304
+    },
+    {
+      "name": "candidate_02",
+      "sources": [
+        "ComplementaryReimagined_r5.3.zip",
+        "ComplementaryUnbound_r5.2.1.zip",
+        "ComplementaryUnbound_r5.3.zip",
+        "ComplementaryUnbound_r5.4.zip"
+      ],
+      "luminance_quantiles": [
+        0.31739213551538065,
+        0.4672219903886318,
+        0.5669443373858929,
+        0.8498039858222006,
+        0.9310635931253433
+      ],
+      "highlight_clip": 0.03766377403437128,
+      "dark_fraction": 0.0010209290454313426,
+      "score": 0.12562904046569554
+    },
+    {
+      "name": "candidate_03",
+      "sources": [
+        "ComplementaryReimagined_r5.5.1.zip",
+        "ComplementaryUnbound_r5.5.1 + Colorwheel_0.2.4.zip",
+        "ComplementaryUnbound_r5.5.1.zip",
+        "生存推荐写实云ComplementaryUnbound_r5.8.1.zip",
+        "生存推荐方块云ComplementaryReimagined_r5.8.1.zip"
+      ],
+      "luminance_quantiles": [
+        0.22995687365569173,
+        0.3611866770923138,
+        0.46659061787724493,
+        0.7724628139615058,
+        0.876712223815918
+      ],
+      "highlight_clip": 0.02758209971073677,
+      "dark_fraction": 0.002765016164709886,
+      "score": 0.043756497998201714
+    },
+    {
+      "name": "candidate_04",
+      "sources": [
+        "Helian-mmco_Sundial-Lite_edit-main.zip",
+        "Helian-MMCO_v0.4.6c_Sundial-lite_edit.zip"
+      ],
+      "luminance_quantiles": [
+        0.1932737384864129,
+        0.2995584433197975,
+        0.3947772846400738,
+        0.7657396644353865,
+        0.87284712600708
+      ],
+      "highlight_clip": 0.026561170665305427,
+      "dark_fraction": 0.0043899948953547725,
+      "score": 0.1161738809205864
+    },
+    {
+      "name": "candidate_05",
+      "sources": [
+        "MakeUp-UtraFast-9.0.c.zip"
+      ],
+      "luminance_quantiles": [
+        0.013149020619504154,
+        0.06343922053612767,
+        0.26349726738482715,
+        0.3304455003023148,
+        0.596116886818409
+      ],
+      "highlight_clip": 0.0,
+      "dark_fraction": 0.2822443423515399,
+      "score": 0.4987470749667127
+    },
+    {
+      "name": "candidate_06",
+      "sources": [
+        "Solas Shader V3.1c.zip"
+      ],
+      "luminance_quantiles": [
+        0.061658041930198665,
+        0.16767255397904665,
+        0.5130106151103973,
+        0.5936482721865177,
+        0.7978832046031952
+      ],
+      "highlight_clip": 0.0,
+      "dark_fraction": 0.1710651693040667,
+      "score": 0.20407578441446397
+    },
+    {
+      "name": "candidate_07",
+      "sources": [
+        "Sundial-Lite-main.zip"
+      ],
+      "luminance_quantiles": [
+        0.18599687617504967,
+        0.288854913470149,
+        0.3844329715311527,
+        0.7649106448769569,
+        0.8727906554222107
+      ],
+      "highlight_clip": 0.026416539050535988,
+      "dark_fraction": 0.005334354262378765,
+      "score": 0.12731792178176204
+    },
+    {
+      "name": "fused_0_1",
+      "sources": [
+        "candidate_03 ambient",
+        "candidate_00 sun"
+      ],
+      "luminance_quantiles": [
+        0.24070319187209008,
+        0.3849772868081927,
+        0.5067208115637302,
+        0.7811086617350578,
+        0.8798000667691231
+      ],
+      "highlight_clip": 0.027777777777777776,
+      "dark_fraction": 0.0024247064828994383,
+      "score": 0.0569232958244074
+    },
+    {
+      "name": "fused_0_2",
+      "sources": [
+        "candidate_03 ambient",
+        "candidate_04 sun"
+      ],
+      "luminance_quantiles": [
+        0.1932737384864129,
+        0.29953177557885646,
+        0.3947772846400738,
+        0.7657412330627441,
+        0.87284712600708
+      ],
+      "highlight_clip": 0.026544155181214904,
+      "dark_fraction": 0.004364471669218989,
+      "score": 0.1161313422103601
+    },
+    {
+      "name": "fused_1_0",
+      "sources": [
+        "candidate_00 ambient",
+        "candidate_03 sun"
+      ],
+      "luminance_quantiles": [
+        0.18010432747304436,
+        0.29358118769824504,
+        0.41359140534996985,
+        0.8004784985661506,
+        0.8965666540050502
+      ],
+      "highlight_clip": 0.03133401395269696,
+      "dark_fraction": 0.010770801429300664,
+      "score": 0.10851341003202775
+    },
+    {
+      "name": "fused_1_2",
+      "sources": [
+        "candidate_00 ambient",
+        "candidate_04 sun"
+      ],
+      "luminance_quantiles": [
+        0.14343137644810602,
+        0.22748393356800078,
+        0.3017451098561287,
+        0.7965569301724434,
+        0.8935153600692748
+      ],
+      "highlight_clip": 0.030993704270886508,
+      "dark_fraction": 0.02100561510974987,
+      "score": 0.2302542095245077
+    },
+    {
+      "name": "fused_2_0",
+      "sources": [
+        "candidate_04 ambient",
+        "candidate_03 sun"
+      ],
+      "luminance_quantiles": [
+        0.22992079522646963,
+        0.3611866770923138,
+        0.4665698330268263,
+        0.7724020094901323,
+        0.876712223815918
+      ],
+      "highlight_clip": 0.02759060745278203,
+      "dark_fraction": 0.002773523906755147,
+      "score": 0.043794298332710854
+    },
+    {
+      "name": "fused_2_1",
+      "sources": [
+        "candidate_04 ambient",
+        "candidate_00 sun"
+      ],
+      "luminance_quantiles": [
+        0.24060863771995528,
+        0.3848408108785748,
+        0.5066619880378247,
+        0.7809047647386789,
+        0.8798000667691231
+      ],
+      "highlight_clip": 0.02772673132550621,
+      "dark_fraction": 0.0024417219669899608,
+      "score": 0.056830441330320884
+    }
+  ],
+  "physical_calibration": {
+    "sun_energy": 1.9681601524353027,
+    "sky_strength": 0.23621469736099243,
+    "illumination_sun_disc": false,
+    "camera_sun_disc": true,
+    "house_reference_mse": {
+      "before": 0.12069464643161888,
+      "basis_fit": 0.004992091082693099
+    },
+    "independent_asset_gallery": {
+      "baseline": {
+        "mse": 0.06297380620189891,
+        "dark": 0.0159912109375,
+        "clip": 0.0616455078125
+      },
+      "balanced": {
+        "mse": 0.0025371031450601785,
+        "dark": 0.056396484375,
+        "clip": 0.0
+      },
+      "sun_energy": 1.9681601524353027,
+      "sky_strength": 0.23621469736099243
+    },
+    "method": "physical sun/sky basis bakes; area-weighted vanilla directional color objective; actual final bake; AgX"
+  }
+}

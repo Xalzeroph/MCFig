@@ -1,0 +1,478 @@
+{
+  "scope": {
+    "classification": "CCF 2026 seventh edition, AI category",
+    "source": "https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml",
+    "catalog_copy": "https://scdm-shu.github.io/ccf/2026-CCF-Ranking.pdf",
+    "verified_date": "2026-11-30"
+  },
+  "common": {
+    "sampling": {
+      "render_ppi": 600,
+      "preview_dpi": 300
+    },
+    "font_family": "serif",
+    "body_tex_pt": 10,
+    "figure_caption": "below",
+    "table_caption": "above",
+    "format": "PDF",
+    "embedded_fonts": true,
+    "label_policy": "body size where space permits",
+    "anonymous_review": true,
+    "figure_rules": [
+      "Preserve scientific data and vector geometry; use embedded fonts, physical-size readable labels, and redundant visual encoding. These are shared project defaults, not universal mandatory publisher rules."
+    ],
+    "math_font_policy": "Explicit inline variables use selected text faces; explicit operator runs use DejaVu Math TeX Gyre TrueType, not a manuscript-identical TeX math font. Complete math uses manuscript preamble.",
+    "font_tex": "times (Times Roman / Times family)",
+    "font_program": "Times New Roman TrueType",
+    "font_match": "Times-family face; not identical to the TeX font program",
+    "figure_language": "English",
+    "figure_symbols": "Latin and standard scientific notation; no CJK glyphs or fullwidth punctuation in production diagrams"
+  },
+  "layouts": {
+    "acl": {
+      "page": "A4",
+      "unit": "mm",
+      "text_width": 160,
+      "column_gap": 6,
+      "columns": 2,
+      "text_height": 247
+    },
+    "cvf": {
+      "page": "US Letter",
+      "unit": "in",
+      "text_width": 6.875,
+      "column_gap": 0.3125,
+      "columns": 2,
+      "text_height": 8.875,
+      "caption_tex_pt": 9,
+      "figure_rules": [
+        "Match document typography, ensure print-size legibility, and distinguish results without relying on color alone."
+      ]
+    },
+    "single_ml": {
+      "page": "US Letter",
+      "unit": "in",
+      "text_width": 5.5,
+      "columns": 1,
+      "text_height": 9
+    },
+    "aaai": {
+      "page": "US Letter",
+      "unit": "in",
+      "text_width": 7,
+      "column_gap": 0.375,
+      "columns": 2,
+      "text_height": 9,
+      "font_tex": "newtxtext",
+      "font_match": "Times-family proxy; exact newtxtext font program not installed"
+    },
+    "icml": {
+      "page": "US Letter",
+      "unit": "in",
+      "text_width": 6.75,
+      "column_gap": 0.25,
+      "columns": 2,
+      "text_height": 9
+    },
+    "ijcai": {
+      "page": "US Letter",
+      "unit": "in",
+      "text_width": 7,
+      "column_gap": 0.25,
+      "columns": 2,
+      "text_height": 9
+    },
+    "acm_sigconf": {
+      "page": "US Letter",
+      "columns": 2,
+      "page_width_in": 8.5,
+      "side_margin_tex_pt": 54,
+      "column_gap_tex_pt": 24,
+      "font_family": "libertine",
+      "body_tex_pt": 9,
+      "figure_rules": [
+        "Use the official acmart sigconf format and provide accessible figure descriptions."
+      ],
+      "math_font_package": "newtxmath[libertine] (pdfLaTeX); Libertinus Math and Latin Modern Math calligraphic range (Xe/LuaLaTeX, maintainer snapshot)",
+      "font_tex": "acmart Libertine",
+      "font_program": "Linux Libertine TrueType",
+      "font_match": "Libertine family; actual TAPS font program may differ"
+    },
+    "acm_manuscript": {
+      "page": "US Letter",
+      "columns": 1,
+      "unit": "in",
+      "text_width": 5.949999999999999,
+      "font_family": "libertine",
+      "body_tex_pt": 9,
+      "figure_rules": [
+        "Use acmart manuscript for review; accessible figure descriptions. Width derived from geometry default hscale=0.7."
+      ],
+      "math_font_package": "newtxmath[libertine] (pdfLaTeX); Libertinus Math and Latin Modern Math calligraphic range (Xe/LuaLaTeX, maintainer snapshot)",
+      "font_tex": "acmart Libertine",
+      "font_program": "Linux Libertine TrueType",
+      "font_match": "Libertine family; actual TAPS font program may differ"
+    },
+    "acm_tog": {
+      "page": "US Letter",
+      "columns": 2,
+      "page_width_in": 8.5,
+      "side_margin_tex_pt": 52,
+      "column_gap_tex_pt": 24,
+      "font_family": "libertine",
+      "body_tex_pt": 9,
+      "figure_rules": [
+        "Technical Papers submission uses acmtog; accessible figure descriptions."
+      ],
+      "math_font_package": "newtxmath[libertine] (pdfLaTeX); Libertinus Math and Latin Modern Math calligraphic range (Xe/LuaLaTeX, maintainer snapshot)",
+      "font_tex": "acmart Libertine",
+      "font_program": "Linux Libertine TrueType",
+      "font_match": "Libertine family; actual TAPS font program may differ"
+    }
+  },
+  "venues": {
+    "AAAI-2027": {
+      "layout": "aaai",
+      "ccf": "AI-A",
+      "font_source": "newtxtext (Times-like); installed Times New Roman proxy",
+      "guidelines": "https://aaai.org/conference/aaai/aaai-27/submission-instructions/",
+      "official_kit": "https://aaai.org/authorkit27/",
+      "local_source": "AAAI-2027-mirror.sty",
+      "source_status": "mirror; publisher ZIP blocked; hash cross-checked",
+      "sha256": "391bce82815bf698b8e382dd3ae7e30c75d7ab46df140cb295b1266016bc8623",
+      "main_pages": 7,
+      "reference_pages": 2,
+      "checklist": "separate reproducibility checklist",
+      "figure_rules": [
+        "Type 1 or TrueType fonts; embed them",
+        "PDF graphics; no EPS/PS in PDFLaTeX",
+        "Do not override official style or use trimming to evade layout"
+      ],
+      "local_source_url": "https://raw.githubusercontent.com/Akubi05/aaai2027/main/aaai2027.sty"
+    },
+    "ACL-2027": {
+      "layout": "acl",
+      "ccf": "AI-A",
+      "body_tex_pt": 11,
+      "caption_tex_pt": 10,
+      "guidelines": "https://acl-org.github.io/ACLPUB/formatting.html",
+      "call": "https://2027.aclweb.org/calls/main/",
+      "official_kit": "https://github.com/acl-org/acl-style-files",
+      "local_source": "ACL-current.zip",
+      "source_status": "publisher repository snapshot",
+      "sha256": "bead1eec1aa2c4de8596ddcdd5ac22917f38b2c8441b853ff13015c0b0b8b92e",
+      "main_pages": 8,
+      "figure_rules": [
+        "At least one column wide; no wrapped body text",
+        "Prefer vector graphics and A4 print legibility",
+        "Limitations before references, no new figures/results there",
+        "Figure and table captions below, 10 TeX pt roman; one line centered, multiple lines left aligned.",
+        "Main-text figures count within content pages; appendices retain two columns except math-heavy sections."
+      ],
+      "table_caption": "below",
+      "camera_ready_pages": 9,
+      "short_pages": 4,
+      "short_camera_ready_pages": 5,
+      "caption_align": "center_single_left_multi",
+      "page_width_mm": 210,
+      "page_height_mm": 297,
+      "margin_mm": 25,
+      "math_font_package": "Standard LaTeX math with times text package, unless manuscript explicitly sets other math fonts",
+      "font_source": "Official ACL sample uses times; ACLPUB requires Times Roman for Latin text. Math is exempt.",
+      "font_match": "Times New Roman explicitly permitted by ACLPUB; manuscript-specific Times TeX font may differ",
+      "sample_tex": "acl-style-files-master/acl_latex.tex",
+      "runtime_probe": {
+        "compiler": "Tectonic/XeTeX",
+        "geometry_bp": {
+          "pw": 595.275586550436,
+          "ph": 841.8897534246576,
+          "tw": 453.5433225404732,
+          "cw": 218.26763636363637,
+          "th": 701.9679302615193,
+          "gap": 17.008039850560397
+        },
+        "pdf_page_bp": [
+          595.280029296875,
+          841.8900146484375
+        ],
+        "pages": 4,
+        "raw": "MCFIGGEOMETRY: pw=597.50787pt; ph=845.04684pt; tw=455.24411pt; cw=219.08614pt; th=704.60031pt; gap=17.07182pt; size=10.95; font=ptmr8t at 10.95pt",
+        "status": "compiled",
+        "date": "2026-12-01"
+      }
+    },
+    "CVPR-2027": {
+      "layout": "cvf",
+      "ccf": "AI-A",
+      "guidelines": "https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines",
+      "official_kit": "https://media.eventhosts.cc/Conferences/CVPR2027/author-kit-CVPR2027-v1-latex.zip",
+      "local_source": "CVPR-2027.zip",
+      "source_status": "official ZIP",
+      "sha256": "da1ec5db9b73531ea82a87723e4aedb631083331fe655d1972279b48a7bdb2fe",
+      "main_pages": 8,
+      "rebuttal_pages": 1,
+      "figure_rules": [
+        "Mandatory LLM Usage Statement outside eight content pages"
+      ],
+      "sample_tex": "main.tex",
+      "runtime_probe": {
+        "compiler": "Tectonic/XeTeX",
+        "geometry_bp": {
+          "pw": 612.0,
+          "ph": 791.9999900373599,
+          "tw": 495.00000000000006,
+          "cw": 236.25000249066005,
+          "th": 638.99999003736,
+          "gap": 22.499995018679954
+        },
+        "pdf_page_bp": [
+          612.0,
+          792.0
+        ],
+        "pages": 5,
+        "raw": "MCFIGGEOMETRY: pw=614.295pt; ph=794.96999pt; tw=496.85625pt; cw=237.13594pt; th=641.39624pt; gap=22.58437pt; size=10; font=\"[lmroman10-regular]:mapping=tex-te",
+        "status": "compiled",
+        "date": "2026-12-01"
+      }
+    },
+    "ICCV-2025": {
+      "layout": "cvf",
+      "ccf": "AI-A",
+      "guidelines": "https://iccv.thecvf.com/Conferences/2025/AuthorGuidelines",
+      "official_kit": "https://media.eventhosts.cc/Conferences/ICCV2025/ICCV2025-Author-Kit-Feb.zip",
+      "local_source": "ICCV-2025.zip",
+      "source_status": "official ZIP; 2027 kit not established",
+      "sha256": "22c1bee4cf64c2106b9afaecf18807be9f8350a60576bc4bf4ba14a50ca36d83",
+      "main_pages": 8,
+      "rebuttal_pages": 1,
+      "figure_rules": [
+        "Retain anonymity in supplementary and rebuttal"
+      ],
+      "sample_tex": "ICCV2025-Author-Kit-Feb/main.tex",
+      "runtime_probe": {
+        "compiler": "Tectonic/XeTeX",
+        "geometry_bp": {
+          "pw": 612.0,
+          "ph": 791.9999900373599,
+          "tw": 495.00000000000006,
+          "cw": 236.25000249066005,
+          "th": 638.99999003736,
+          "gap": 22.499995018679954
+        },
+        "pdf_page_bp": [
+          612.0,
+          792.0
+        ],
+        "pages": 5,
+        "raw": "MCFIGGEOMETRY: pw=614.295pt; ph=794.96999pt; tw=496.85625pt; cw=237.13594pt; th=641.39624pt; gap=22.58437pt; size=10; font=\"[lmroman10-regular]:mapping=tex-te",
+        "status": "compiled",
+        "date": "2026-12-01"
+      }
+    },
+    "ICML-2027": {
+      "layout": "icml",
+      "ccf": "AI-A",
+      "guidelines": "https://icml.cc/Conferences/2027/AuthorInstructions",
+      "official_kit": "https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip",
+      "local_source": "ICML-2027.zip",
+      "source_status": "official ZIP",
+      "sha256": "52384a2a4f32e562755e44ced55a58f857f8706425f2f04904190f613531801e",
+      "main_pages": 8,
+      "figure_rules": [
+        "Figures fit column or full text width",
+        "Use current style without changing its margins",
+        "AI disclosure policy: https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors"
+      ],
+      "sample_tex": "example_paper.tex",
+      "runtime_probe": {
+        "compiler": "Tectonic/XeTeX",
+        "geometry_bp": {
+          "pw": 612.0,
+          "ph": 791.9999900373599,
+          "tw": 486.00000000000006,
+          "cw": 234.00000000000003,
+          "th": 648.0,
+          "gap": 17.9999900373599
+        },
+        "pdf_page_bp": [
+          612.0,
+          792.0
+        ],
+        "pages": 7,
+        "raw": "MCFIGGEOMETRY: pw=614.295pt; ph=794.96999pt; tw=487.8225pt; cw=234.8775pt; th=650.43pt; gap=18.06749pt; size=10; font=\"[lmroman10-regular]:mapping=tex-text;\" ",
+        "status": "compiled",
+        "date": "2026-12-01"
+      }
+    },
+    "ICLR-2027": {
+      "layout": "single_ml",
+      "ccf": "AI-A",
+      "guidelines": "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+      "official_kit": "https://media.iclr.cc/Conferences/ICLR2027/iclr-2027-style-files.zip",
+      "local_source": "ICLR-2027.zip",
+      "source_status": "official ZIP",
+      "sha256": "0d940dfa9398ae99a18f24a85a8a683f367204b6af6d17d2899e60a67102529e",
+      "main_pages": 9,
+      "camera_ready_pages": 10,
+      "figure_rules": [
+        "Single-column main paper; no font or margin compression",
+        "AI use statement required outside main page limit"
+      ],
+      "sample_tex": "iclr2027/iclr2027_conference.tex",
+      "runtime_probe": {
+        "compiler": "Tectonic/XeTeX",
+        "geometry_bp": {
+          "pw": 612.0,
+          "ph": 791.9999900373599,
+          "tw": 395.9999900373599,
+          "cw": 395.9999900373599,
+          "th": 648.0,
+          "gap": 9.962640099626402
+        },
+        "pdf_page_bp": [
+          612.0,
+          792.0
+        ],
+        "pages": 7,
+        "raw": "MCFIGGEOMETRY: pw=614.295pt; ph=794.96999pt; tw=397.48499pt; cw=397.48499pt; th=650.43pt; gap=10.0pt; size=10; font=\"[lmroman10-regular]:mapping=tex-text;\" at",
+        "status": "compiled",
+        "date": "2026-12-01"
+      }
+    },
+    "NeurIPS-2026": {
+      "layout": "single_ml",
+      "ccf": "AI-A",
+      "guidelines": "https://neurips.cc/Conferences/2026/MainTrackHandbook",
+      "official_kit": "https://www.overleaf.com/latex/templates/formatting-instructions-for-neurips-2026/bjdwqfdkyftc",
+      "local_source": "NeurIPS-2026-mirror.zip",
+      "source_status": "public mirror; geometry cross-checked against 2026 formatting instructions",
+      "sha256": "0c18f18ed4a5d4610bfc4eecf0f252ac5533db3680578797d8de601162e33026",
+      "main_pages": 9,
+      "camera_ready_pages": 10,
+      "checklist": "mandatory in same PDF",
+      "figure_rules": [
+        "Use linewidth-relative inclusion",
+        "Use legible print-size typography and do not edit official style"
+      ],
+      "local_source_url": "https://github.com/WuizaKaseiyo/paper-templates/archive/refs/heads/main.zip",
+      "font_tex": "ptm (Times) in neurips_2026.sty",
+      "sample_tex": "paper-templates-main/neurips2026/official_template.tex",
+      "runtime_probe": {
+        "compiler": "Tectonic/XeTeX",
+        "geometry_bp": {
+          "pw": 612.0,
+          "ph": 791.9999900373599,
+          "tw": 395.9999900373599,
+          "cw": 395.9999900373599,
+          "th": 648.0,
+          "gap": 9.962640099626402
+        },
+        "pdf_page_bp": [
+          612.0,
+          792.0
+        ],
+        "pages": 12,
+        "raw": "MCFIGGEOMETRY: pw=614.295pt; ph=794.96999pt; tw=397.48499pt; cw=397.48499pt; th=650.43pt; gap=10.0pt; size=10; font=ptmr8t",
+        "status": "compiled",
+        "date": "2026-12-01"
+      }
+    },
+    "IJCAI-2027": {
+      "layout": "ijcai",
+      "ccf": "AI-B (2026)",
+      "guidelines": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+      "official_kit": "https://ijcai.org/sites/default/files/Guidelines/FormattingGuidelines-IJCAI-27.zip",
+      "local_source": "IJCAI-2027.zip",
+      "source_status": "official ZIP",
+      "sha256": "1f829e86070353eb72220864632c4e6c5a6dd160c35380e68de14a242078b663",
+      "main_pages": 7,
+      "reference_pages": 2,
+      "sample_tex": "ijcai27.tex",
+      "runtime_probe": {
+        "status": "failed",
+        "compiler": "Tectonic/XeTeX",
+        "date": "2026-12-01",
+        "reason": "Required pdfinfo primitive is undefined in XeTeX; original publisher sample preserved."
+      }
+    },
+    "KDD-2026": {
+      "layout": "acm_sigconf",
+      "ccf": "related-A",
+      "guidelines": "https://kdd2026.kdd.org/research-track-call-for-papers/",
+      "main_pages": 8,
+      "camera_ready_pages": 9
+    },
+    "WWW-2027": {
+      "layout": "acm_sigconf",
+      "ccf": "related-A",
+      "guidelines": "https://www2027.thewebconf.org/research-track-papers/"
+    },
+    "ACM-MM-2026": {
+      "layout": "acm_sigconf",
+      "ccf": "related-A",
+      "guidelines": "https://2026.acmmm.org/site/author-instructions.html"
+    },
+    "CHI-2027-final": {
+      "layout": "acm_sigconf",
+      "ccf": "related-A",
+      "guidelines": "https://chi2027.acm.org/chi-publication-formats/",
+      "figure_rules": [
+        "Camera-ready double-column; review is single-column manuscript format."
+      ]
+    },
+    "SIGIR-2027": {
+      "layout": "acm_sigconf",
+      "ccf": "related-A",
+      "guidelines": "https://sigir2027.org/pages/submit-full.html",
+      "main_pages": 9,
+      "camera_ready_pages": 10,
+      "figure_rules": [
+        "All content except references must fit within the page limit."
+      ]
+    },
+    "UIST-2026": {
+      "layout": "acm_sigconf",
+      "ccf": "related-A",
+      "guidelines": "https://uist.acm.org/2026/cfp/",
+      "main_pages": 10,
+      "short_pages": 5,
+      "camera_ready_pages": 11
+    },
+    "CHI-2027-review": {
+      "layout": "acm_manuscript",
+      "ccf": "related-A",
+      "guidelines": "https://chi2027.acm.org/chi-publication-formats/",
+      "figure_rules": [
+        "Anonymous single-column review required."
+      ]
+    },
+    "SIGGRAPH-2027": {
+      "layout": "acm_tog",
+      "ccf": "related-A",
+      "guidelines": "https://s2027.siggraph.org/program/technical-papers/",
+      "figure_rules": [
+        "Technical Papers submission, both integrated tracks."
+      ]
+    },
+    "SIGGRAPH-Asia-2026": {
+      "layout": "acm_tog",
+      "ccf": "related-extension",
+      "guidelines": "https://asia.siggraph.org/2026/submissions/technical-papers/"
+    }
+  },
+  "layout_sources": {
+    "acm_sigconf": {
+      "url": "https://github.com/borisveytsman/acmart/blob/primary/acmart.dtx",
+      "local_source": "acmart-primary.dtx",
+      "sha256": "a9356da563514a1d48c15fe47d0e5022be2ed538a198a7c6c15d047e234ada4d",
+      "source_status": "maintainer repository snapshot; event version must be matched"
+    },
+    "acm_manuscript": {
+      "shared_source": "acm_sigconf",
+      "geometry_source": "https://github.com/LaTeX-Package-Repositories/geometry/blob/main/geometry.dtx"
+    },
+    "acm_tog": {
+      "shared_source": "acm_sigconf"
+    }
+  }
+}

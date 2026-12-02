@@ -1,0 +1,230 @@
+{
+  "memory": {
+    "palette": [
+      "@frame_edge",
+      "@white",
+      "@bevel_shadow",
+      "@panel_surface"
+    ],
+    "depth_pt": 0.8,
+    "corner_pt": 1.4
+  },
+  "neutral": {
+    "palette": [
+      "@frame_edge",
+      "@white",
+      "@bevel_shadow",
+      "@white"
+    ],
+    "depth_pt": 0.8,
+    "corner_pt": 1.4
+  },
+  "action": {
+    "palette": [
+      "@frame_edge",
+      "@white",
+      "@bevel_shadow",
+      "@paper"
+    ],
+    "depth_pt": 0.8,
+    "corner_pt": 1.4
+  },
+  "slot": {
+    "palette": [
+      "@frame_edge",
+      "@bevel_shadow",
+      "@white",
+      "@slot_surface"
+    ],
+    "depth_pt": 0.65,
+    "corner_pt": 0.8
+  },
+  "craft": {
+    "palette": [
+      "@frame_edge",
+      "@white",
+      "@bevel_shadow",
+      "@panel_surface"
+    ],
+    "depth_pt": 0.65,
+    "corner_pt": 1.25
+  },
+  "world": {
+    "palette": [
+      "@frame_edge",
+      "@white",
+      "@bevel_shadow",
+      "@paper"
+    ],
+    "depth_pt": 0.65,
+    "corner_pt": 1.25
+  },
+  "popup": {
+    "sprite": "popup/background",
+    "version": "1.21.5",
+    "unit_pt": 0.45,
+    "content": "@panel_surface"
+  },
+  "advancement": {
+    "sprite": "advancements/title_box",
+    "version": "1.21.5",
+    "unit_pt": 0.42,
+    "content": "@panel_surface"
+  },
+  "tooltip": {
+    "sprite": "tooltip/frame",
+    "version": "1.21.5",
+    "unit_pt": 0.4,
+    "content": "@panel_surface"
+  },
+  "toast": {
+    "sprite": "toast/system",
+    "version": "1.21.5",
+    "unit_pt": 0.45,
+    "content": "@panel_surface"
+  },
+  "editorial": {
+    "ink": "@ink",
+    "muted": "@muted",
+    "teal": "@teal",
+    "blue": "@blue",
+    "warm": "@warm",
+    "fonts": {
+      "sans": [
+        "LiberationSans-Regular.ttf",
+        "LiberationSans-Bold.ttf",
+        "LiberationSans-Italic.ttf",
+        "LiberationSans-BoldItalic.ttf",
+        "DejaVuMathTeXGyre.ttf"
+      ],
+      "serif": [
+        "times.ttf",
+        "timesbd.ttf",
+        "timesi.ttf",
+        "timesbi.ttf",
+        "DejaVuMathTeXGyre.ttf"
+      ],
+      "libertine": [
+        "LinLibertine_R_G.ttf",
+        "LinLibertine_RB_G.ttf",
+        "LinLibertine_RI_G.ttf",
+        "LinLibertine_RBI_G.ttf",
+        "DejaVuMathTeXGyre.ttf"
+      ]
+    },
+    "typography": {
+      "title_pt": 11,
+      "subtitle_pt": 8,
+      "panel_title_pt": 9.8,
+      "panel_subtitle_pt": 7.5,
+      "tick_pt": 8,
+      "axis_title_pt": 8,
+      "legend_pt": 8.5,
+      "category_pt": 8,
+      "note_pt": 7,
+      "leading_ratio": 1.25,
+      "tight_gap_pt": 2.5,
+      "group_gap_pt": 5,
+      "section_gap_pt": 8,
+      "tick_gap_pt": 5,
+      "tick_length_pt": 2.2,
+      "legend_gap_pt": 12,
+      "pattern_pitch_pt": 4.2,
+      "pattern_line_pt": 0.58,
+      "script_scale": 0.72,
+      "subscript_drop_ratio": 0.22,
+      "superscript_rise_ratio": 0.42,
+      "body_pt": 10.2,
+      "detail_pt": 9.4,
+      "section_title_pt": 10.6,
+      "figure_title_pt": 12.4,
+      "figure_aside_pt": 9.1,
+      "figure_note_pt": 9.5,
+      "formula_pt": 10.6,
+      "item_label_pt": 8.5,
+      "item_quantity_pt": 8,
+      "node_title_pt": 10,
+      "node_body_pt": 8.7,
+      "record_label_pt": 9,
+      "record_title_pt": 10,
+      "rail_title_pt": 10,
+      "rail_body_pt": 8.5,
+      "text_line_pt": 12.6,
+      "stage_title_pt": 12.3,
+      "table_header_pt": 9.6,
+      "table_body_pt": 9.7,
+      "sequence_label_pt": 9.3,
+      "sequence_step_pt": 9.5,
+      "slot_padding_pt": 2,
+      "record_height_pt": 60,
+      "band_height_pt": 17,
+      "formula_height_pt": 20,
+      "compact_leading_ratio": 1.05,
+      "compact_gap_pt": 1.5,
+      "record_icon_pt": 16,
+      "pattern_contrast_mix": 0.55,
+      "overlay_padding_pt": 1.2,
+      "overlay_corner_pt": 0.5
+    },
+    "connector": {
+      "head_length_ratio": 5.0,
+      "head_half_angle": 0.48,
+      "terminal_fraction": 0.4,
+      "dash_ratios": [
+        5.0,
+        2.5
+      ]
+    },
+    "surfaces": {
+      "positive": [
+        "@white",
+        "@paper",
+        "@positive_text"
+      ],
+      "negative": [
+        "@white",
+        "@paper",
+        "@negative_text"
+      ],
+      "information": [
+        "@white",
+        "@paper",
+        "@information_text"
+      ],
+      "neutral": [
+        "@white",
+        "@paper",
+        "@frame_edge"
+      ],
+      "positive_emphasis": [
+        "@paper",
+        "@light",
+        "@positive_text"
+      ],
+      "negative_emphasis": [
+        "@paper",
+        "@light",
+        "@negative_text"
+      ]
+    },
+    "palette": {
+      "paper_panel_fraction": 0.12,
+      "light_panel_fraction": 0.34,
+      "grid_panel_fraction": 0.56,
+      "panel_surface_fraction": 0.38,
+      "slot_surface_fraction": 0.38,
+      "mark_contrast": 3.0,
+      "text_contrast": 4.5,
+      "pale_fraction": 0.1,
+      "tint_fraction": 0.2,
+      "content_minimum": "slot_surface"
+    }
+  },
+  "scene": {
+    "material_pack": "Vanilla-Normals-Renewed-1.20.zip",
+    "wave_source": "Bliss-Shader-Unstable",
+    "edge_radius": 0.008,
+    "bump_distance": 0.0,
+    "slab_roughness": 0.78
+  }
+}
