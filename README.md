@@ -23,6 +23,26 @@ python bootstrap.py --game-root PATH_TO_MINECRAFT --world PATH_TO_WORLD
 
 Setup downloads missing Blender, JDK, Node.js, MiEx, MCprep, PBR resource-pack and publication dependencies from upstream. Independent asset downloads run concurrently. Minecraft client versions are identified by the installed JAR metadata, not launcher folder labels. Existing runtime executables and resource caches are reused. It compiles the existing Java asset adapter, indexes the locally installed game, generates reusable vector icons and persists machine-local configuration. The setup does not redistribute the game, game textures or third-party binaries. Use `--reuse-only` after initial setup to avoid upstream downloads; `--blender`, `--java` and `--font-dir` select already installed resources. Exact venue fonts must be present where a publication profile requires them; no silent font substitution is made.
 
+## Windows example gallery
+
+Each recipe is independent and uses only the public authoring API. No unpublished paper assets or experiment results are required.
+
+| Recipe | Output | Capabilities |
+| --- | --- | --- |
+| examples/overview | figures/Examples/Overview | Native geometry, physical lighting, vector scene composition |
+| examples/relationships | figures/Examples/Relationships | Automatic layered graph, original item graphics, conjunctive recipes |
+| examples/geometry_statistics | figures/Examples/Geometry_Statistics | Exact authored block counts, measured chart layout, spatial heatmap |
+
+Run the complete gallery:
+
+```powershell
+python -m mcfig run examples/overview examples/relationships examples/geometry_statistics
+python -m mcfig review figures/Examples/Relationships
+python -m mcfig review figures/Examples/Geometry_Statistics
+```
+
+Installation can be resumed after an interrupted download. Project-local scratch files and package caches stay under dependencies/. Use an E: drive checkout if the system drive is constrained.
+
 ## Author a figure
 
 Create a Python recipe under `recipes/`. Import the public API from `mcfig.api`; use `World` and `Scene` for native geometry, `Figure`/`View`/`Rect` for composition and the shared components for relations, inventories, timelines and charts. Run recipes only through `python -m mcfig run <recipe>`.

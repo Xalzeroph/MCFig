@@ -4,8 +4,12 @@ from mcfig.paths import ROOT, GAME_ROOT
 from pathlib import Path
 import json,zipfile,sqlite3,hashlib,collections
 root=ROOT; mc=GAME_ROOT; out=NATIVE_ASSETS;out.mkdir(parents=True,exist_ok=True)
-db=sqlite3.connect(out/'asset_catalog.sqlite')
-db.executescript('DROP TABLE IF EXISTS resource; DROP TABLE IF EXISTS source; CREATE TABLE source(id INTEGER PRIMARY KEY,version TEXT,path TEXT,sha256 TEXT UNIQUE,kind TEXT); CREATE TABLE resource(source INTEGER,namespace TEXT,kind TEXT,resource_id TEXT,member TEXT,size INTEGER,PRIMARY KEY(source,member)); CREATE INDEX lookup ON resource(kind,namespace,resource_id,source);')
+catalog=out/'asset_catalog.sqlite'
+initial=not catalog.is_file()
+working=catalog.with_suffix('.sqlite.part') if initial else catalog
+if initial:working.unlink(missing_ok=True)
+db=sqlite3.connect(working)
+db.executescript('BEGIN IMMEDIATE; DROP TABLE IF EXISTS resource; DROP TABLE IF EXISTS source; CREATE TABLE source(id INTEGER PRIMARY KEY,version TEXT,path TEXT,sha256 TEXT UNIQUE,kind TEXT); CREATE TABLE resource(source INTEGER,namespace TEXT,kind TEXT,resource_id TEXT,member TEXT,size INTEGER,PRIMARY KEY(source,member)); CREATE INDEX lookup ON resource(kind,namespace,resource_id,source);')
 def classify(n):
  p=n.split('/')
  if len(p)<4 or p[0] not in ('assets','data'):return None
@@ -41,8 +45,11 @@ db.executemany('INSERT INTO resource VALUES(?,?,?,?,?,?)',rows)
 rig=EXTERNAL/'MCprep'/'MCprep_addon'/'MCprep_resources'
 sid=db.execute('INSERT INTO source(version,path,sha256,kind) VALUES(?,?,?,?)',('3.6.3',str(rig),'mcprep-3.6.3','mcprep')).lastrowid
 db.executemany('INSERT INTO resource VALUES(?,?,?,?,?,?)',((sid,'mcprep','mcprep/'+p.relative_to(rig).parts[0],p.relative_to(rig).as_posix(),p.relative_to(rig).as_posix(),p.stat().st_size) for p in rig.rglob('*') if p.is_file()))
-db.executescript('CREATE TABLE IF NOT EXISTS asset_payload(digest BLOB PRIMARY KEY,data BLOB NOT NULL) WITHOUT ROWID; CREATE TABLE IF NOT EXISTS resolved(key TEXT PRIMARY KEY,kind TEXT NOT NULL,status TEXT NOT NULL,digest BLOB NOT NULL REFERENCES asset_payload(digest)) WITHOUT ROWID;')
+db.execute('CREATE TABLE IF NOT EXISTS asset_payload(digest BLOB PRIMARY KEY,data BLOB NOT NULL) WITHOUT ROWID')
+db.execute('CREATE TABLE IF NOT EXISTS resolved(key TEXT PRIMARY KEY,kind TEXT NOT NULL,status TEXT NOT NULL,digest BLOB NOT NULL REFERENCES asset_payload(digest)) WITHOUT ROWID')
 db.commit()
 report={'sources':[dict(zip(('version','kind','count'),x)) for x in db.execute('SELECT version,source.kind,count(*) FROM source JOIN resource ON source.id=resource.source GROUP BY source.id')],'categories':dict(db.execute('SELECT resource.kind,count(*) FROM resource GROUP BY resource.kind')),'total':db.execute('SELECT count(*) FROM resource').fetchone()[0]}
 (out/'asset_catalog_summary.json').write_text(json.dumps(report,indent=2),encoding='utf8')
+db.close()
+if initial:working.replace(catalog)
 print(json.dumps(report,indent=2),flush=True)
