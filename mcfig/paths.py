@@ -40,7 +40,12 @@ def game_jars(root):
     return versions
 
 def pack_client_version(game,pack):
-    name=json.loads((pack/'packInfo.json').read_text(encoding='utf8'))['version'].removeprefix('MC/')
+    info=pack/'packInfo.json'
+    return _pack_client_version(game,info,info.stat().st_mtime_ns)
+
+@lru_cache(maxsize=None)
+def _pack_client_version(game,info,mtime):
+    name=json.loads(info.read_text(encoding='utf8'))['version'].removeprefix('MC/')
     return client_version(next(p for p in (game/'versions'/name/(name+'.jar'),game/name/(name+'.jar')) if p.is_file()))
 
 DEPENDENCIES=ROOT/'dependencies'
@@ -75,16 +80,20 @@ GAME_WORLD=discover_world()
 TECTONIC=EXTERNAL/'publication_runtime'/executable('tectonic')
 NODE=configured('node') or next(iter(sorted((DEPENDENCIES/'node').glob('node-*/'+executable('node')),reverse=True)),None) or next(iter(sorted((DEPENDENCIES/'node').glob('node-*/bin/node'),reverse=True)),None) or (Path(shutil.which('node')) if shutil.which('node') else None)
 FONT_DIR=configured('font_dir') or EXTERNAL/'fonts'
+_font_paths={}
 def font_path(name):
+    if name in _font_paths:return _font_paths[name]
     directories=[FONT_DIR,Path.home()/'.local/share/fonts',Path.home()/'.fonts',Path.home()/'Library/Fonts',Path('/Library/Fonts'),Path('/System/Library/Fonts'),Path('/usr/share/fonts'),Path('/usr/local/share/fonts')]
     if os.environ.get('WINDIR'):directories.insert(1,Path(os.environ['WINDIR'])/'Fonts')
     if os.environ.get('LOCALAPPDATA'):directories.insert(2,Path(os.environ['LOCALAPPDATA'])/'Microsoft/Windows/Fonts')
     for directory in directories:
-        if (directory/name).is_file():return directory/name
+        if (directory/name).is_file():
+            _font_paths[name]=directory/name;return _font_paths[name]
     for directory in directories:
         if directory.is_dir():
             match=next(directory.rglob(name),None)
-            if match:return match
+            if match:
+                _font_paths[name]=match;return match
     return FONT_DIR/name
 RECIPES=ROOT/'recipes'
 

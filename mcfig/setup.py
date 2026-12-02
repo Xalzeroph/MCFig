@@ -15,8 +15,8 @@ VNR_SHA256='c4accdca72b5a931b033604474ede81af621dbbee4d10dcc3b76a930d8ec4843'
 GAME_MODEL_VERSION='1.20.1'
 GAME_GUI_VERSION='1.21.5'
 
-def request(url):
-    return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'MCFig-Setup/1.0'}),timeout=120)
+def request(url,headers=None):
+    return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'MCFig-Setup/1.0',**(headers or {})}),timeout=120)
 
 def download(url,target,*,sha256=None):
     target=Path(target);target.parent.mkdir(parents=True,exist_ok=True)
@@ -25,16 +25,33 @@ def download(url,target,*,sha256=None):
     print('DOWNLOAD',url,flush=True)
     for attempt in range(3):
         try:
-            with request(url) as src,partial.open('wb') as dst:shutil.copyfileobj(src,dst,1024*1024)
-            break
+            offset=partial.stat().st_size if partial.is_file() and sha256 else 0
+            if offset and digest(partial)==sha256:
+                partial.replace(target);return target
+            headers={'Range':f'bytes={offset}-'} if offset else {}
+            with request(url,headers) as src:
+                append=offset and src.status==206 and src.headers.get('Content-Range','').startswith(f'bytes {offset}-')
+                if src.status==206 and not append:
+                    partial.unlink(missing_ok=True)
+                    raise OSError('Unexpected partial response')
+                with partial.open('ab' if append else 'wb') as dst:
+                    shutil.copyfileobj(src,dst,1024*1024)
+            total=src.headers.get('Content-Range','').rsplit('/',1)[-1] if append else src.headers.get('Content-Length','')
+            size=partial.stat().st_size
+            if total.isdigit() and size!=int(total):
+                if size>int(total):partial.unlink(missing_ok=True)
+                raise OSError('Incomplete release archive')
+            if sha256 and digest(partial)!=sha256:
+                partial.unlink(missing_ok=True)
+                raise OSError('Corrupt release archive')
+            partial.replace(target);return target
         except (OSError,URLError) as error:
-            if isinstance(error,HTTPError) and error.code not in (408,429,500,502,503,504):raise
+            if isinstance(error,HTTPError):
+                if error.code==416:
+                    partial.unlink(missing_ok=True)
+                elif error.code not in (408,429,500,502,503,504):raise
             if attempt==2:raise
             print('RETRY_DOWNLOAD',url,str(error),flush=True)
-    if sha256 and digest(partial)!=sha256:
-        partial.unlink();raise RuntimeError('Download checksum mismatch: '+url)
-    partial.replace(target)
-    return target
 
 def digest(path):
     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -155,11 +172,16 @@ def miex_commands(java,game,commands):
 
 def setup_workspace(args):
     from . import paths
+    scratch=DEPENDENCIES/'temp';scratch.mkdir(parents=True,exist_ok=True)
+    os.environ.setdefault('PIP_CACHE_DIR',str(DEPENDENCIES/'pip-cache'))
+    os.environ.setdefault('npm_config_cache',str(DEPENDENCIES/'npm-cache'))
+    os.environ.update(TEMP=str(scratch),TMP=str(scratch),TMPDIR=str(scratch))
+    tempfile.tempdir=str(scratch)
     game=(args.game_root or paths.GAME_ROOT).expanduser().resolve()
-    world=args.world or (game/'world' if (game/'world'/'level.dat').is_file() else None)
+    world=args.world or (paths.configured('world') if game==paths.GAME_ROOT else None) or (game/'world' if (game/'world'/'level.dat').is_file() else None)
     if world is None:
         saves=sorted(p.parent for p in (game/'saves').glob('*/level.dat'))
-        world=paths.configured('world') or (saves[0] if len(saves)==1 else None)
+        world=saves[0] if len(saves)==1 else None
     if world is None or not (world/'level.dat').is_file():
         raise SystemExit('Minecraft Java world required: mcfig setup --game-root PATH --world PATH (a local singleplayer save or server world)')
     versions=game_jars(game)
@@ -214,8 +236,9 @@ def setup_workspace(args):
     if not catalog.is_file():
         run([sys.executable,'-m','mcfig','tool','index_mc_assets'],cwd=ROOT)
     # Preserve the existing asset catalog; on-demand model resolution is the only cache authority.
-    icons=json.loads((ROOT/'mcfig'/'vector_icons.json').read_text(encoding='utf8'))['icons']
-    if any(not (NATIVE_ASSETS/'Vector_Icons'/(r['model']+'.pdf')).is_file() for r in icons):
+    from .assets import icon_catalog
+    _,icons=icon_catalog()
+    if any(not (NATIVE_ASSETS/'Vector_Icons'/(name+'.pdf')).is_file() for name in set(icons.values())):
         run([sys.executable,'-m','mcfig','run','assets/build_vector_icons'],cwd=ROOT)
     run([sys.executable,'-m','mcfig','doctor'],cwd=ROOT)
     print('MCFIG_SETUP_READY',flush=True)

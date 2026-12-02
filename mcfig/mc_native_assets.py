@@ -480,10 +480,9 @@ def resolved_asset(kind,id,properties=None,display="gui",version=None):
     return result[1]
 
 def prefetch_assets(requests,version=None):
-    from mcfig.resolve_mc_assets import active_version,get_cached,resolve_batch
+    from mcfig.resolve_mc_assets import active_version,missing_requests,resolve_batch
     version=version or active_version()
-    missing=[q for q in requests if get_cached(q,version) is None]
-    resolve_batch(missing,version)
+    resolve_batch(missing_requests(requests,version),version)
 
 def texture_image(identifier,tick=0,version=None):
     from mcfig.mc_texture_data import texture_file,animation_spec,frame_at

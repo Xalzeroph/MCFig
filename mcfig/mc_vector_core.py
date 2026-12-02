@@ -32,7 +32,6 @@ P={'grass':(116,155,77),'dirt':(142,105,70),'stone':(142,147,145),'leaf':(83,134
 axes=[(0,1,1,1,2,1),(0,-1,1,-1,2,1),(1,1,0,-1,2,1),(1,-1,0,1,2,1),(2,1,0,1,1,1),(2,-1,0,1,1,-1)]
 # Actual Minecraft client resources, converted into colored mesh polygons.
 from mcfig.mc_texture_data import archive,texture_file
-client=archive('1.21.5')
 cache={}
 def tex(path):
     if path not in cache:

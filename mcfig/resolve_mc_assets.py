@@ -4,17 +4,33 @@ from pathlib import Path
 import sqlite3,json,subprocess,os,zipfile,itertools,collections
 r=ROOT;out=NATIVE_ASSETS;ext=EXTERNAL
 import hashlib,zlib
+from contextlib import closing
 def active_version():
     return pack_client_version(GAME_ROOT,ext/'resources'/'base_resource_pack')
 def request_key(req,version):
     return json.dumps(dict(req,version=version),sort_keys=True,separators=(',',':'))
 def get_cached(req,version=None):
     version=version or active_version()
-    with sqlite3.connect(out/'asset_catalog.sqlite') as db:
+    with closing(sqlite3.connect(out/'asset_catalog.sqlite')) as db:
         row=db.execute('SELECT status,data FROM resolved JOIN asset_payload USING(digest) WHERE key=?',(request_key(req,version),)).fetchone()
     if row is None:return None
     a=json.loads(zlib.decompress(row[1]));a['request']=req
     return row[0],a
+def missing_requests(requests,version=None):
+    """Query only indexed keys, without opening or decompressing cached payloads."""
+    version=version or active_version()
+    pending={request_key(q,version):q for q in requests}
+    if not pending:return []
+    with closing(sqlite3.connect(out/'asset_catalog.sqlite')) as db:
+        keys=list(pending)
+        # SQLite's compiled bind limit determines each query batch.
+        limit=db.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)
+        for offset in range(0,len(keys),limit):
+            group=keys[offset:offset+limit]
+            for key, in db.execute('SELECT key FROM resolved WHERE key IN ('+','.join('?' for _ in group)+')',group):
+                pending.pop(key)
+    return list(pending.values())
+
 def store(db,asset,version,status):
     a=dict(asset);req=a.pop('request')
     for m in a.get('models',[]):
@@ -29,33 +45,36 @@ def resolve_batch(q,version=None):
     if version!=active_version():raise ValueError('Select the matching MiEx resource pack before resolving assets')
     if not q:return
     if GAME_WORLD is None:raise RuntimeError('Choose a Minecraft world with mcfig setup --world PATH')
-    db=sqlite3.connect(out/'asset_catalog.sqlite')
-    # Chunk response files to avoid a single enormous JSON object.
+    # Keep the existing MiEx protocol and transactional batch commits.
     cmds=[{'command':'loadWorld','world':str(GAME_WORLD),'loadWorldResourcePacks':False}]+[{'command':'resolveAssets','assets':q[i:i+64]} for i in range(0,len(q),64)]+[{'command':'quit'}]
     import tempfile
-    fd,path=tempfile.mkstemp(prefix='resolve_',suffix='.json',dir=out);os.close(fd);f=Path(path);f.write_text(json.dumps(cmds),encoding='utf8')
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf8',prefix='resolve_',suffix='.json',dir=out,delete=False) as f:
+        json.dump(cmds,f);path=Path(f.name)
     env=os.environ|{'MIEX_MINECRAFT_ROOT_DIR':str(GAME_ROOT),'MIEX_OFFLINE_MODE':'1','MIEX_SKIP_WORLD_RESOURCEPACK_CHECK':'1'}
     cp=os.pathsep.join(str(x) for x in (ext/'asset_cli',ext/'MiEx.jar'))
-    with (out/'asset_resolve.log').open('w',encoding='utf8') as log:
-     p=subprocess.Popen([str(JAVA),'-cp',cp,'AssetCLI','-cli','-commandFile',str(f)],cwd=ext,env=env,stdout=subprocess.PIPE,stderr=log,encoding='utf8',errors='replace')
-     counts={}
-     for line in p.stdout:
-      if not line.startswith('[COMMAND] '):
-       log.write(line);continue
-      d=json.loads(line[10:])
-      for a in d.get('assets',[]):
-       req=a['request'];kind=req['kind'];status=a['status']
-       if status=='success' and not any(m.get('faces') for m in a['models']) and not a.get('air'):status='empty'
-       if status=='success' and any(not f.get('texturePath') for m in a['models'] for f in m.get('faces',[])):status='missing_texture'
-       store(db,a,version,status)
-       counts[kind,status]=counts.get((kind,status),0)+1
-      db.commit()
-      if 'assets' in d:print('RESOLVED',sum(counts.values()),counts,flush=True)
-     print('EXIT',p.wait(),flush=True)
+    command=[str(JAVA),'-cp',cp,'AssetCLI','-cli','-commandFile',str(path)]
+    counts={}
+    try:
+        with closing(sqlite3.connect(out/'asset_catalog.sqlite')) as db, (out/'asset_resolve.log').open('w',encoding='utf8') as log:
+            with subprocess.Popen(command,cwd=ext,env=env,stdout=subprocess.PIPE,stderr=log,encoding='utf8',errors='replace') as p:
+                for line in p.stdout:
+                    if not line.startswith('[COMMAND] '):
+                        log.write(line);continue
+                    d=json.loads(line[10:])
+                    for a in d.get('assets',[]):
+                        req=a['request'];kind=req['kind'];status=a['status']
+                        if status=='success' and not any(m.get('faces') for m in a['models']) and not a.get('air'):status='empty'
+                        if status=='success' and any(not f.get('texturePath') for m in a['models'] for f in m.get('faces',[])):status='missing_texture'
+                        store(db,a,version,status)
+                        counts[kind,status]=counts.get((kind,status),0)+1
+                    if 'assets' in d:
+                        db.commit()
+                        print('RESOLVED',sum(counts.values()),counts,flush=True)
+                code=p.wait()
+                if code:raise subprocess.CalledProcessError(code,command)
+    finally:path.unlink(missing_ok=True)
     print('SUMMARY',counts,flush=True)
-    db.close()
-    f.unlink()
-    
+
 
 def main():
     db=sqlite3.connect(out/'asset_catalog.sqlite')
